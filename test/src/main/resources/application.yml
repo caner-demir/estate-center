@@ -1,0 +1,5 @@
+server:
+  port: 8064
+spring:
+  application:
+    name: test-service

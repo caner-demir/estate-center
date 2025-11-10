@@ -1,0 +1,15 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: gateway-test
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: test-service
+              uri: lb://TEST-SERVICE
+              predicates:
+                - Path=/hello/{name}
