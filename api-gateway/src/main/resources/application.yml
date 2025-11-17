@@ -20,18 +20,9 @@ spring:
                 - Path=/users/signIn,/users/signUp,/users/validateToken
 management:
   tracing:
-    service-name: api-gateway
     sampling:
       probability: 1.0
-    enabled: true
-  zipkin:
-    tracing:
-      endpoint: http://localhost:9411/api/v2/spans
-  metrics:
-    distribution:
-      percentiles-histogram:
-        http.server.requests: true
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka
+#  metrics:
+#    distribution:
+#      percentiles-histogram:
+#        http.server.requests: true
