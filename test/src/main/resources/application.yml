@@ -3,3 +3,16 @@ server:
 spring:
   application:
     name: test-service
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+management:
+  tracing:
+    service-name: test-service
+    sampling:
+      probability: 1.0
+    enabled: true
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
