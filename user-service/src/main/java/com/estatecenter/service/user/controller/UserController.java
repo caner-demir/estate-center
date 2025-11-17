@@ -48,10 +48,12 @@ public class UserController {
     public ResponseEntity<UserDto> validate(@RequestParam String token) {
         logger.info("Trying to validate token {}", token);
         Span newSpan = tracer.nextSpan().name("validate").start();
-        try (Tracer.SpanInScope ws = tracer.withSpan(newSpan.start())) {
-            logger.error("Validating token!!!....");
+        try (Tracer.SpanInScope ws = tracer.withSpan(newSpan)) {
+            logger.info("Validating token!!!....");
+            return ResponseEntity.ok(userService.validateToken(token));
+        } finally {
+            newSpan.end();
         }
-        return ResponseEntity.ok(userService.validateToken(token));
     }
 
     @PostMapping("/signUp")
