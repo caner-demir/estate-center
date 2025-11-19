@@ -28,12 +28,6 @@ public class UserController {
         this.tracer = tracer;
     }
 
-    public static void main(String[] args) {
-        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-        String hashed = encoder.encode("1234");
-        System.out.println(hashed);
-    }
-
     @PostMapping("/signIn")
     public ResponseEntity<UserDto> signIn(@RequestBody CredentialsDto credentialsDto) {
         logger.info("Trying to login {}", credentialsDto.login());
@@ -62,5 +56,11 @@ public class UserController {
         UserDto user = userService.signUp(userCreationDto);
         mailService.sendUserWelcomeMail(user);
         return ResponseEntity.ok(user);
+    }
+
+    @PostMapping("/userInfo")
+    public ResponseEntity<String> userInfo() {
+        logger.info("Welcome to user info");
+        return ResponseEntity.ok("Hello World");
     }
 }

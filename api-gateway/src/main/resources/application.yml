@@ -8,16 +8,22 @@ spring:
       server:
         webflux:
           routes:
-            - id: test-service
-              uri: lb://TEST-SERVICE
-              predicates:
-                - Path=/authenticatedUser/**
-              filters:
-                - AuthFilter
-            - id: user-service
-              uri: lb://USER-SERVICE
-              predicates:
-                - Path=/users/signIn,/users/signUp,/users/validateToken
+          - id: test-service
+            uri: lb://TEST-SERVICE
+            predicates:
+              - Path=/authenticatedUser/**
+            filters:
+              - AuthFilter
+          - id: user-service-authenticated
+            uri: lb://USER-SERVICE
+            predicates:
+              - Path=/users/userInfo
+            filters:
+              - AuthFilter
+          - id: user-service-public
+            uri: lb://USER-SERVICE
+            predicates:
+              - Path=/users/signIn,/users/signUp,/users/validateToken
 management:
   tracing:
     sampling:

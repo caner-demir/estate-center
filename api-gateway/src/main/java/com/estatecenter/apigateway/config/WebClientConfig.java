@@ -16,9 +16,8 @@ public class WebClientConfig {
     }
 
     @Bean
-    public WebClient webClient(WebClient.Builder loadBalancedWebClientBuilder, 
-                               ObservationRegistry observationRegistry) {
-        return loadBalancedWebClientBuilder
+    public WebClient webClient(WebClient.Builder webClientBuilder, ObservationRegistry observationRegistry) {
+        return webClientBuilder
                 .observationRegistry(observationRegistry)
                 .build();
     }
