@@ -4,20 +4,21 @@ import io.micrometer.observation.ObservationRegistry;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.client.RestClient;
 
 @Configuration
-public class WebClientConfig {
+public class RestClientConfig {
 
     @Bean
     @LoadBalanced
-    public WebClient.Builder loadBalancedWebClientBuilder() {
-        return WebClient.builder();
+    public RestClient.Builder loadBalancedRestClientBuilder() {
+        return RestClient.builder();
     }
 
     @Bean
-    public WebClient webClient(WebClient.Builder webClientBuilder, ObservationRegistry observationRegistry) {
-        return webClientBuilder
+    public RestClient restClient(RestClient.Builder loadBalancedRestClientBuilder, 
+                                ObservationRegistry observationRegistry) {
+        return loadBalancedRestClientBuilder
                 .observationRegistry(observationRegistry)
                 .build();
     }
